@@ -1,6 +1,6 @@
-# installation
+# Installation
 
-## what the installation is going to do
+## What the installation is going to do
 
 * Add a new user `ebiodiv` (the choice of the name is actually free, this document is going to use ebiodiv)
 * Add the `/opt/ebiodiv` directories (the choice of the directory is actually free, this document is going to use /opt/ebiodiv )
@@ -8,19 +8,19 @@
 * Change the Apache httpd configuration
 * May add some Debian packages
 
-## required Debian package
+## Required Debian package
 
 * [build-essential](https://packages.debian.org/buster/build-essential)
 * [python3](https://packages.debian.org/buster/python3)
 * [python3-dev](https://packages.debian.org/buster/python3-dev)
 
-## create a dedicate user for the backend service
+## Create a dedicate user for the backend service
 
 ```sh
-adduser --system --group --disabled-password --disabled-login --home /opt/ebiodiv --shell /bin/sh ${SRV_NAME}
+adduser --system --group --disabled-password --disabled-login --home /opt/ebiodiv --shell /bin/sh ebiodiv
 ```
 
-## frontend
+## Frontend
 
 ```sh
 su ebiodiv -
@@ -30,7 +30,7 @@ cd ebiodiv-matching-frontend
 git checkout dist
 ```
 
-## backend
+## Backend
 
 git clone and install dependencies:
 ```sh
@@ -66,7 +66,7 @@ ProxyPassReverse /ebiodiv/api/v2 http://localhost:8888
 ```
 
 
-### start the backend using a systemd unit
+### Start the backend using a systemd unit
 
 Create `/etc/systemd/system/ebiodiv-backend.service` with the `root` owner:
 
@@ -82,9 +82,9 @@ Restart=on-failure
 User=ebiodiv
 Group=ebiodiv
 
-WorkingDirectory=/opt/ebiodiv/ebiodiv-matching-backend/venv/bin/ebiodiv-matching-backend
-ExecStart=ebiodiv-backend --production
-TimeoutStopSec=10
+WorkingDirectory=/opt/ebiodiv/ebiodiv-matching-backend/
+ExecStart=/opt/ebiodiv/ebiodiv-matching-backend/venv/bin/ebiodiv-matching-backend --production
+TimeoutStopSec=3
 
 [Install]
 WantedBy=multi-user.target
@@ -95,14 +95,13 @@ Start the service:
 systemctl start ebiodiv-backend.service
 ```
 
-### alternative: start the backend using gunicorn from the distro
+### Alternative to previous step: start the backend using gunicorn from the distro
 
-the backend is a [ASGI application](https://asgi.readthedocs.io/en/latest/), so it can be started gunicorn from Debian ( https://packages.debian.org/bullseye/gunicorn3 ).
+the backend is a [ASGI application](https://asgi.readthedocs.io/en/latest/), so it can be started [gunicorn](https://packages.debian.org/bullseye/gunicorn3) from Debian.
 
-### alternative: start the backenbd using Docker
+### Second alternative to previous step: start the backenbd using Docker
 
 there is a Dockerfile to build a docker image.
-
 
 # update procedure
 
