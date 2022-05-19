@@ -1,19 +1,18 @@
 # installation
 
-## impact of the installation
+## what the installation is going to do
 
-User: ebiodiv (the choice of the name is actually free, this document is going to use ebiodiv)
-
-Directories and files:
-* /opt/ebiodiv (the choice of the directory is actually free, this document is going to use /opt/ebiodiv )
-* /etc/systemd/system/ebiodiv-backend.service (the name of the systemd unit is free too)
-* change of Apache httpd configuration
+* Add a new user `ebiodiv` (the choice of the name is actually free, this document is going to use ebiodiv)
+* Add the `/opt/ebiodiv` directories (the choice of the directory is actually free, this document is going to use /opt/ebiodiv )
+* Add the `/etc/systemd/system/ebiodiv-backend.service` file (the name of the systemd unit is free too)
+* Change the Apache httpd configuration
+* May add some Debian packages
 
 ## required Debian package
 
-* build-essential
-* python3
-* python3-dev
+* [build-essential](https://packages.debian.org/buster/build-essential)
+* [python3](https://packages.debian.org/buster/python3)
+* [python3-dev](https://packages.debian.org/buster/python3-dev)
 
 ## create a dedicate user for the backend service
 
