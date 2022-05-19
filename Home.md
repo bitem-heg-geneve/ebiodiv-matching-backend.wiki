@@ -11,9 +11,7 @@
 
 ## Required Debian package
 
-* [build-essential](https://packages.debian.org/buster/build-essential)
-* [python3](https://packages.debian.org/buster/python3)
-* [python3-dev](https://packages.debian.org/buster/python3-dev)
+apt-get install [build-essential](https://packages.debian.org/buster/build-essential) [python3](https://packages.debian.org/buster/python3) [python3-dev](https://packages.debian.org/buster/python3-dev)
 
 ## Create a dedicate user for the backend service
 
