@@ -7,6 +7,7 @@
 * Add the `/etc/systemd/system/ebiodiv-backend.service` file (the name of the systemd unit is free too)
 * Change the Apache httpd configuration
 * May add some Debian packages
+* Open a TCP port on localhost (8888 is this document, feel free to change it)
 
 ## Required Debian package
 
