@@ -40,7 +40,7 @@ cd ebiodiv-matching-backend
 python3 -m venv venv
 source ./venv/bin/activate
 pip install --upgrade pip setuptools wheel
-pip install -r requirements.txt
+pip install -e .
 ```
 
 create `/opt/ebiodiv/ebiodiv-matching-backend/config.ini` with the `ebiodiv` owner:
@@ -58,13 +58,6 @@ default_proc_name=ebiodiv  # name of the Unix threads
 url=https://tb.plazi.org/GgServer/gbifOccLinkData/
 timeout=180
 ```
-
-Configure your web server to reverse proxy "/ebiodiv/api/v2" to specified port in config.ini. Example for Apache HTTPD:
-```apache
-ProxyPass /ebiodiv/api/v2 http://localhost:8888 connectiontimeout=180 timeout=900 
-ProxyPassReverse /ebiodiv/api/v2 http://localhost:8888
-```
-
 
 ### Start the backend using a systemd unit
 
@@ -103,6 +96,23 @@ the backend is a [ASGI application](https://asgi.readthedocs.io/en/latest/), so 
 
 there is a Dockerfile to build a docker image.
 
+## Apache configuration
+
+In the following configuration replace the `/ebiodiv` path by another path if needed:
+
+```apache
+ProxyPass /ebiodiv/api/v2 http://localhost:8888 connectiontimeout=180 timeout=900 
+ProxyPassReverse /ebiodiv/api/v2 http://localhost:8888
+
+Alias /ebiodiv "/opt/ebiodiv/ebiodiv-matching-frontend/"
+<Directory "/opt/ebiodiv/ebiodiv-matching-frontend/">
+  Options +Indexes
+  AllowOverride None
+  Order allow,deny
+  Allow from all
+</Directory>
+```
+
 # update procedure
 
 ```sh
@@ -113,7 +123,7 @@ git pull
 cd ../ebiodiv-matching-backend
 git pull
 source ./venv/bin/activate
-pip install -r requirements.txt
+pip install -e .
 exit
 systemctl start ebiodiv-backend
 ```
