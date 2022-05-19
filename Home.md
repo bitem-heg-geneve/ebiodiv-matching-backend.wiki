@@ -3,10 +3,10 @@
 ## What the installation is going to do
 
 * Add a new user `ebiodiv` (the choice of the name is actually free, this document is going to use ebiodiv)
-* Add the `/opt/ebiodiv` directories (the choice of the directory is actually free, this document is going to use /opt/ebiodiv )
+* Install files in the `/opt/ebiodiv` directory (the choice of the directory is actually free, this document is going to use /opt/ebiodiv )
 * Add the `/etc/systemd/system/ebiodiv-backend.service` file (the name of the systemd unit is free too)
 * Change the Apache httpd configuration
-* May add some Debian packages
+* Add Debian packages
 * Open a TCP port on localhost (8888 is this document, feel free to change it)
 
 ## Required Debian package
