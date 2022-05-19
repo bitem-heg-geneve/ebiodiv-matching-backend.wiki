@@ -23,10 +23,7 @@ adduser --system --group --disabled-password --disabled-login --home /opt/ebiodi
 
 ```sh
 su - ebiodiv
-cd /opt/ebiodiv
-git clone https://github.com/bitem-heg-geneve/ebiodiv-matching-frontend
-cd ebiodiv-matching-frontend
-git checkout dist
+git clone --branch dist https://github.com/bitem-heg-geneve/ebiodiv-matching-frontend
 ```
 
 ## Backend
