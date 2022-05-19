@@ -22,7 +22,7 @@ adduser --system --group --disabled-password --disabled-login --home /opt/ebiodi
 ## Frontend
 
 ```sh
-su ebiodiv -
+su - ebiodiv
 cd /opt/ebiodiv
 git clone https://github.com/bitem-heg-geneve/ebiodiv-matching-frontend
 cd ebiodiv-matching-frontend
@@ -33,7 +33,7 @@ git checkout dist
 
 git clone and install dependencies:
 ```sh
-su ebiodiv -
+su - ebiodiv
 git clone https://github.com/bitem-heg-geneve/ebiodiv-matching-backend
 cd ebiodiv-matching-backend
 python3 -m venv venv
@@ -116,7 +116,7 @@ Alias /ebiodiv "/opt/ebiodiv/ebiodiv-matching-frontend/"
 
 ```sh
 systemctl stop ebiodiv-backend
-su ebiodiv -
+su - ebiodiv
 cd ebiodiv-matching-frontend
 git pull
 cd ../ebiodiv-matching-backend
