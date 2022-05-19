@@ -51,8 +51,31 @@ ProxyPassReverse /eBioDiv/demo/api/v2 http://localhost:8888
 
 ### start backend using a systemd unit
 
+Create `/etc/systemd/system/ebiodiv-backend.service`:
+
+```service
+[Unit]
+Description=ebiodiv backend service
+After=network-online.target
+
+[Service]
+Type=simple
+Restart=on-failure
+
+User=ebiodiv
+Group=ebiodiv
+UMask=007
+
+WorkingDirectory=/usr/local/searxng-docker
+ExecStart=ebiodiv-backend --production
+TimeoutStopSec=10
+
+[Install]
+WantedBy=multi-user.target
+```
+
+Start the service:
 ```sh
-systemctl enable $(pwd)/ebiodiv-backend.service
 systemctl start ebiodiv-backend.service
 ```
 
@@ -67,5 +90,13 @@ there is a Dockerfile to build a docker image.
 
 # update procedure
 
-* git pull of both repositories
-* restart the systemd unit
+```sh
+systemctl stop ebiodiv-backend
+cd ebiodiv-matching-frontend
+git pull
+cd ../ebiodiv-matching-backend
+git pull
+source ./venv/bin/activate
+pip install -r requirements.txt
+systemctl start ebiodiv-backend
+```
